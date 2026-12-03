@@ -1507,7 +1507,7 @@ void read_from_buffer( DESCRIPTOR_DATA *d )
 	if ( d->inbuf[i] == '\b' && k > 0 )
 	    --k;
 #ifdef ANDROID
-	else if (isascii() && isprint()) // prool: original code
+	else if ( isascii(d->inbuf[i]) && isprint(d->inbuf[i]) ) // prool: original code! testing under Android, because my mobile phone with Android have ARM processor and isprool() don't work
 #else
 	else if (isprool(d->inbuf[i])) /* isascii() && isprint() */ // prool: enable non ASCII chars (f.e., cyrillic, UTF-8, etc)
 #endif
