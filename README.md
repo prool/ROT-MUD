@@ -12,6 +12,7 @@ make
 How to run:
 
 cd area
+
 ../bin/rot
 
 Prool
